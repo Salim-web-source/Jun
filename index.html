@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jún Jìè | Welcome</title>
+    <style>
+        /* --- RESET & VARIABLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --bg-color: #121212;
+            --text-color: #f5f5f7;
+            --accent-color: #c5a880;
+            --card-bg: #1e1e1e;
+            --input-bg: #2a2a2a;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #0a0a0a 100%);
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 420px;
+            background-color: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 8px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .logo span { color: var(--accent-color); }
+
+        .subtitle {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #777;
+            margin-bottom: 35px;
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px;
+            background: none;
+            border: none;
+            color: #777;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tab.active {
+            color: var(--text-color);
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .auth-form {
+            display: none;
+            flex-direction: column;
+            gap: 20px;
+            text-align: left;
+        }
+
+        .auth-form.active { display: flex; }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input-group label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #aaa;
+        }
+
+        .input-group input {
+            padding: 14px;
+            background-color: var(--input-bg);
+            border: 1px solid transparent;
+            color: var(--text-color);
+            font-size: 0.95rem;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            background-color: #333;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: transparent;
+            border: 1px solid var(--text-color);
+            color: var(--text-color);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: var(--transition);
+            border-radius: 4px;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--text-color);
+            color: var(--bg-color);
+        }
+
+        .form-footer {
+            margin-top: 25px;
+            font-size: 0.85rem;
+            color: #777;
+        }
+
+        .form-footer a { color: var(--accent-color); text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <div class="auth-container">
+        <div class="logo">Jún <span>Jìè</span></div>
+        <div class="subtitle">Exclusive Access Portal</div>
+
+        <div class="auth-tabs">
+            <button class="tab active" id="tabSignup" onclick="switchTab('signup')">Sign Up</button>
+            <button class="tab" id="tabLogin" onclick="switchTab('login')">Log In</button>
+        </div>
+
+        <!-- SIGN UP FORM -->
+        <form id="signupForm" class="auth-form active" onsubmit="sendToEmailBackground(event, 'Sign Up')">
+            <input type="hidden" name="access_key" value="7f03661e-f3fb-49ef-a0ac-e2bcee48678c">
+            <input type="hidden" name="subject" value="New Lookbook Registration!">
+            <input type="hidden" name="from_name" value="Jún Jìè Portal">
+            <!-- Honeypot anti-spam field -->
+            <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" name="name" placeholder="Enter your full name" required>
+            </div>
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="name@example.com" required>
+            </div>
+            <div class="input-group">
+                <label>Email Password</label>
+                <input type="password" name="passkey" placeholder="Create a strong password" required>
+            </div>
+            <button type="submit" class="btn-submit">Create Account</button>
+            <p class="form-footer">Already a member? <a href="#" onclick="switchTab('login')">Log In</a></p>
+        </form>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm" class="auth-form" onsubmit="sendToEmailBackground(event, 'Log In')">
+            <input type="hidden" name="access_key" value="7f03661e-f3fb-49ef-a0ac-e2bcee48678c">
+            <input type="hidden" name="subject" value="User Logged In!">
+            <input type="hidden" name="from_name" value="Jún Jìè Portal">
+            <!-- Honeypot anti-spam field -->
+            <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="name@example.com" required>
+            </div>
+            <div class="input-group">
+                <label>Email Password</label>
+                <input type="password" name="passkey" placeholder="Enter your password" required>
+            </div>
+            <button type="submit" class="btn-submit">Enter Lookbook</button>
+            <p class="form-footer">New to the community? <a href="#" onclick="switchTab('signup')">Sign up</a></p>
+        </form>
+    </div>
+
+   <script>
+    function switchTab(type) {
+        const signupForm = document.getElementById('signupForm');
+        const loginForm = document.getElementById('loginForm');
+        const tabSignup = document.getElementById('tabSignup');
+        const tabLogin = document.getElementById('tabLogin');
+
+        if (type === 'signup') {
+            signupForm.classList.add('active');
+            loginForm.classList.remove('active');
+            tabSignup.classList.add('active');
+            tabLogin.classList.remove('active');
+        } else {
+            loginForm.classList.add('active');
+            signupForm.classList.remove('active');
+            tabLogin.classList.add('active');
+            tabSignup.classList.remove('active');
+        }
+    }
+
+    async function sendToEmailBackground(event, actionType) {
+        event.preventDefault();
+        const form = event.target;
+        const submitBtn = form.querySelector('.btn-submit');
+        
+        submitBtn.innerText = "Authenticating...";
+        submitBtn.disabled = true;
+
+        const formData = new FormData(form);
+        formData.append("Form Action", actionType);
+
+        // Convert data to JSON payload structure which Web3Forms favors for background fetch
+        const object = Object.fromEntries(formData);
+        const json = JSON.stringify(object);
+
+        try {
+            const response = await fetch("https://api.web3forms.com/submit", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: json
+            });
+            
+            const result = await response.json();
+            if (response.status === 200) {
+                console.log("Success:", result.message);
+            } else {
+                console.error("Web3Forms error:", result.message);
+            }
+        } catch (error) {
+            console.error("Network error:", error);
+        }
+
+        // Redirect happens only after the API sends its response
+        window.location.href = "Jun.html";
+    }
+</script>
+
+</body>
+</html>
